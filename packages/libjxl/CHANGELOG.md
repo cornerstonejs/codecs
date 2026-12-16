@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.2.1](https://github.com/cornerstonejs/codecs/compare/@cornerstonejs/codec-libjxl@1.2.0...@cornerstonejs/codec-libjxl@1.2.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* return decoded JPEG XL and HTJ2K frames in their own buffer (#101) ([e9440ea](https://github.com/cornerstonejs/codecs/commit/e9440ea027bd4c49bda2be443661d1e6faa4c52e))
+
+
+
+
 ## [1.2.0](https://github.com/cornerstonejs/codecs/compare/@cornerstonejs/codec-libjxl@1.1.1...@cornerstonejs/codec-libjxl@1.2.0) (2026-10-14)
 
 

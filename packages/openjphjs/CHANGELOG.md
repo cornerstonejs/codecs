@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.4.12](https://github.com/cornerstonejs/codecs/compare/@cornerstonejs/codec-openjph@2.4.11...@cornerstonejs/codec-openjph@2.4.12) (2026-12-16)
+
+
+### Bug Fixes
+
+* return decoded JPEG XL and HTJ2K frames in their own buffer (#101) ([e9440ea](https://github.com/cornerstonejs/codecs/commit/e9440ea027bd4c49bda2be443661d1e6faa4c52e))
+
+
+
+
 ## [2.4.11](https://github.com/cornerstonejs/codecs/compare/@cornerstonejs/codec-openjph@2.4.10...@cornerstonejs/codec-openjph@2.4.11) (2026-09-02)
 
 
