@@ -46,8 +46,8 @@ describe.skipIf(!OPENJPH_BUILT)("HTJ2K decoder reuse", () => {
   })
 
   it("returns independent buffers across successive decodes", async () => {
-    // The failure this guards: getDecodedBuffer() hands back a live view onto
-    // the decoder's wasm heap, and htj2k.js reuses one decoder for the whole
+    // The failure this guards: getDecodedBuffer() used to hand back a live view
+    // onto the decoder's wasm heap, and htj2k.js reuses one decoder for the whole
     // series. Returning that view unchanged meant every frame a caller had held
     // onto turned into the most recently decoded one — a viewer scrolling a
     // series would show the last slice at every index.

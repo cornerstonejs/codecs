@@ -232,9 +232,11 @@ function getImageFrame(typedArray) {
 /**
  * Copies a codec buffer out of WASM memory into a JS-owned typed array.
  *
- * The codecs' getDecodedBuffer()/getEncodedBuffer() hand back an emscripten
+ * The encoders' getEncodedBuffer() can hand back an emscripten
  * `typed_memory_view` — a live window onto the wasm heap, owned by the codec
- * instance, NOT a copy. Every way that instance can move on invalidates it:
+ * instance, NOT a copy. So did getDecodedBuffer() of the JPEG XL and HTJ2K
+ * decoders before they returned their own buffer. Every way that instance can
+ * move on invalidates it:
  *
  *   - `delete()` frees the underlying vector, so the view aliases memory the
  *     allocator is free to hand to anything else;
@@ -465,9 +467,9 @@ function decode(context, codecConfig, imageFrame, imageInfo, options = {}) {
     // get information about the decoded image
     const decodedImageInfo = decoderInstance.getFrameInfo();
 
-    // Copy out of WASM memory before anything can invalidate the view — the
-    // delete() below, or the next decode on a reused instance. See
-    // copyFromWasm.
+    // Current decoders return their own buffer; older JPEG XL and HTJ2K builds
+    // return a view that the delete() below, or the next decode on a reused
+    // instance, invalidates. See copyFromWasm.
     const decodedCopy = copyFromWasm(decodedTypedArray);
 
     const decodeStatus = getDecodeStatus(decoderInstance);
