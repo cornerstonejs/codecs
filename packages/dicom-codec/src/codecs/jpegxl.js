@@ -362,7 +362,7 @@ async function reconstructJpeg(jxlFrame) {
         decoder.decodeToJpeg();
         context.timer.end();
         return {
-          imageFrame: codecFactory.copyFromWasm(decoder.getJpegBuffer()),
+          imageFrame: decoder.getJpegBuffer(),
           processInfo: { duration: context.timer.getDuration() },
         };
       } finally {

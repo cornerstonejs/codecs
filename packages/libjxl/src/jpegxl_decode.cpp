@@ -70,24 +70,28 @@ class JpegXLDecoder {
     return val(typed_memory_view(encoded_.size(), encoded_.data()));
   }
 
-  /// A view of the decoded samples. Interpret according to getFrameInfo():
-  /// bitsPerSample <= 8 gives one byte per sample, otherwise two bytes per
-  /// sample in native (little) endianness.
+  /// A copy of the decoded samples, in its own ArrayBuffer: it stays valid
+  /// after the next decode, and a worker can transfer it. Interpret according
+  /// to getFrameInfo(): bitsPerSample <= 8 gives one byte per sample, otherwise
+  /// two bytes per sample in native (little) endianness.
   val getDecodedBuffer() {
-    return val(typed_memory_view(decoded_.size(), decoded_.data()));
+    return val(typed_memory_view(decoded_.size(), decoded_.data()))
+        .call<val>("slice");
   }
 
   const FrameInfo& getFrameInfo() const { return frameInfo_; }
 
-  /// A view of the JPEG bitstream that decodeToJpeg() reconstructed.
+  /// A copy of the JPEG bitstream that decodeToJpeg() reconstructed, in its
+  /// own ArrayBuffer.
   val getJpegBuffer() {
-    return val(typed_memory_view(jpeg_.size(), jpeg_.data()));
+    return val(typed_memory_view(jpeg_.size(), jpeg_.data()))
+        .call<val>("slice");
   }
 
   /// Hands the buffers back to the allocator. They are otherwise kept at
   /// their high water mark so that decoding a series does not reallocate; call
   /// this when a worker is going idle. Any view returned earlier by
-  /// getEncodedBuffer()/getDecodedBuffer()/getJpegBuffer() dangles afterwards.
+  /// getEncodedBuffer() dangles afterwards.
   void releaseBuffers() {
     encoded_.release();
     decoded_.release();

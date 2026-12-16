@@ -82,8 +82,11 @@ describe.skipIf(!BUILT)("libjxl wasm modules", () => {
     const decoder = new decodeCodec.JpegXLDecoder()
     decoder.getEncodedBuffer(bitstream.length).set(bitstream)
     decoder.decode()
-    const decoded = new Uint8Array(decoder.getDecodedBuffer())
+    const decoded = decoder.getDecodedBuffer()
     const info = decoder.getFrameInfo()
+
+    // Its own buffer, not a view of the wasm heap, which is not transferable.
+    expect(decoded.buffer.byteLength).toBe(source.length)
 
     expect(info.width).toBe(width)
     expect(info.height).toBe(height)
@@ -137,7 +140,9 @@ describe.skipIf(!BUILT)("libjxl wasm modules", () => {
     const decoder = new decodeCodec.JpegXLDecoder()
     decoder.getEncodedBuffer(jxl.length).set(jxl)
     decoder.decodeToJpeg()
-    expect(Buffer.from(decoder.getJpegBuffer()).equals(jpeg)).toBe(true)
+    const reconstructed = decoder.getJpegBuffer()
+    expect(Buffer.from(reconstructed).equals(jpeg)).toBe(true)
+    expect(reconstructed.buffer.byteLength).toBe(jpeg.length)
 
     // The same stream also decodes to pixels.
     decoder.decode()

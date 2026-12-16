@@ -230,23 +230,14 @@ function getImageFrame(typedArray) {
 }
 
 /**
- * Copies a codec buffer out of WASM memory into a JS-owned typed array.
+ * Copies an encoder's output out of WASM memory into a JS-owned typed array.
  *
- * The codecs' getDecodedBuffer()/getEncodedBuffer() hand back an emscripten
+ * The encoders' getEncodedBuffer() can hand back an emscripten
  * `typed_memory_view` — a live window onto the wasm heap, owned by the codec
- * instance, NOT a copy. Every way that instance can move on invalidates it:
+ * instance, NOT a copy. `delete()` frees the underlying vector, and a call that
+ * grows the heap detaches the view, so returning the view is wrong.
  *
- *   - `delete()` frees the underlying vector, so the view aliases memory the
- *     allocator is free to hand to anything else;
- *   - reusing the instance (see `reuseDecoder`) overwrites the same bytes on the
- *     next decode, so a caller holding views for frames 1..n of a series would
- *     find every one of them showing frame n;
- *   - a decode that grows the heap detaches the view's ArrayBuffer outright, and
- *     reads then throw.
- *
- * So the copy is not an optimisation trade-off — returning the view is wrong in
- * all three cases. It costs one memcpy of the frame against a decode, and it is
- * what makes reuse safe.
+ * Decoder output needs no copy: every decoder returns its own buffer.
  *
  * @param {TypedArray} typedArray a view into WASM memory.
  * @returns {TypedArray} an equivalent array backed by its own ArrayBuffer.
@@ -409,9 +400,8 @@ function encode(context, codecConfig, imageFrame, imageInfo, options = {}) {
  *   codecConfig and reuse it across calls instead of constructing and deleting
  *   one per frame. Opt-in per codec: a decoder that carries state between
  *   decodes, or whose retained buffers grow, must not set it. The returned
- *   imageFrame is copied out of WASM memory either way (see copyFromWasm), so
- *   holding frames from several decodes is safe; call releaseDecoder to give the
- *   retained heap back.
+ *   imageFrame owns its buffer either way, so holding frames from several
+ *   decodes is safe; call releaseDecoder to give the retained heap back.
  * @returns Object containing decoded image frame and imageInfo (current) data.
  *   processInfo.partial is true when the codec parsed the header but did not
  *   finish decoding; the frame is correctly sized and the undecoded region is
@@ -465,11 +455,6 @@ function decode(context, codecConfig, imageFrame, imageInfo, options = {}) {
     // get information about the decoded image
     const decodedImageInfo = decoderInstance.getFrameInfo();
 
-    // Copy out of WASM memory before anything can invalidate the view — the
-    // delete() below, or the next decode on a reused instance. See
-    // copyFromWasm.
-    const decodedCopy = copyFromWasm(decodedTypedArray);
-
     const decodeStatus = getDecodeStatus(decoderInstance);
 
     if (decodeStatus.failed && !decodeStatus.headerValid) {
@@ -502,7 +487,7 @@ function decode(context, codecConfig, imageFrame, imageInfo, options = {}) {
     }
 
     return {
-      imageFrame: decodedCopy,
+      imageFrame: getImageFrame(decodedTypedArray),
       imageInfo: getTargetImageInfo(imageInfo, decodedImageInfo),
       processInfo,
     };

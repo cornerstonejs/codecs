@@ -73,12 +73,12 @@
   },
   "libjxl": {
     "jpegxlwasm_decode.js": {
-      "raw": 49252,
-      "gzip": 12868
+      "raw": 51300,
+      "gzip": 13383
     },
     "jpegxlwasm_decode.wasm": {
-      "raw": 1092412,
-      "gzip": 377733
+      "raw": 1093237,
+      "gzip": 378095
     },
     "jpegxlwasm_encode.js": {
       "raw": 50838,
@@ -123,12 +123,12 @@
   },
   "openjphjs": {
     "openjphjs.js": {
-      "raw": 58074,
-      "gzip": 14859
+      "raw": 60125,
+      "gzip": 15374
     },
     "openjphjs.wasm": {
-      "raw": 299794,
-      "gzip": 96271
+      "raw": 300261,
+      "gzip": 96460
     }
   }
 }
