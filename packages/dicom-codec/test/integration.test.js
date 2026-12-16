@@ -180,6 +180,8 @@ describe.skipIf(!ALL_BUILT)("dicom-codec integration", () => {
 
       expect(result.imageFrame.byteLength).toBe(512 * 512 * 2)
       expect(frameBytes(result.imageFrame).equals(j2kRaw)).toBe(true)
+      // Its own buffer, not a view of the wasm heap: dicom-codec does not copy.
+      expect(result.imageFrame.buffer.byteLength).toBe(512 * 512 * 2)
       expect(result.imageInfo.width).toBe(512)
       expect(result.imageInfo.height).toBe(512)
     })
