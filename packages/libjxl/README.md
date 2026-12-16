@@ -42,6 +42,9 @@ const frameInfo = decoder.getFrameInfo();
 const decodedPixels = decoder.getDecodedBuffer();
 ```
 
+`decoder.getDecodedBuffer()` and `decoder.getJpegBuffer()` return a copy in its
+own `ArrayBuffer`, so you can keep it or transfer it to another thread.
+
 ### Encoder
 
 ```js
@@ -65,8 +68,8 @@ const bitstream = encoder.getEncodedBuffer();
 ```
 
 The encoder accepts greyscale samples with one channel or RGB samples with
-three channels at bit depths from 1 to 16. Copy returned buffer views before
-the next operation or before calling `releaseBuffers()`.
+three channels at bit depths from 1 to 16. The encoder returns views of WASM
+memory. Copy them before the next operation or before calling `releaseBuffers()`.
 
 `setProgressive(true)` writes a progressive stream: a decoder can show a
 preview from the first part of the stream. The encoder uses the same settings
@@ -86,7 +89,7 @@ const jxl = encoder.getEncodedBuffer().slice();
 
 decoder.getEncodedBuffer(jxl.length).set(jxl);
 decoder.decodeToJpeg(); // throws if the stream has no JPEG reconstruction data
-const sameJpeg = decoder.getJpegBuffer().slice();
+const sameJpeg = decoder.getJpegBuffer();
 ```
 
 Each `encodeJpeg()` consumes the JPEG buffer, so call `getJpegBuffer()` again

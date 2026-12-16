@@ -74,12 +74,13 @@ public:
   }
 
   /// <summary>
-  /// Returns a TypedArray of the buffer allocated in WASM memory space that
-  /// holds the decoded pixel data
+  /// Returns a copy of the decoded pixel data, in its own ArrayBuffer: it
+  /// stays valid after the next decode, and a worker can transfer it
   /// </summary>
   emscripten::val getDecodedBuffer()
   {
-    return emscripten::val(emscripten::typed_memory_view(pDecoded_->size(), pDecoded_->data()));
+    return emscripten::val(emscripten::typed_memory_view(pDecoded_->size(), pDecoded_->data()))
+        .call<emscripten::val>("slice");
   }
 #else
   /// <summary>

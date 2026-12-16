@@ -62,6 +62,8 @@ describe("openjphjs HTJ2K decode", () => {
 
     const decoded = decoder.getDecodedBuffer()
     expect(Buffer.from(decoded).equals(ct2Raw)).toBe(true)
+    // Its own buffer, not a view of the wasm heap, which is not transferable.
+    expect(decoded.buffer.byteLength).toBe(ct2Raw.length)
 
     decoder.delete()
   })
