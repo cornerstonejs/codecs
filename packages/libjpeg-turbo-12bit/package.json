@@ -3,6 +3,10 @@
   "version": "0.4.7",
   "description": "JS/WASM Build of [libjpeg-turbo](https://github.com/libjpeg-turbo) WITH12BIT=ON",
   "main": "dist/libjpegturbo12js.js",
+  "browser": {
+    "fs": false,
+    "path": false
+  },
   "exports": {
     ".": "./dist/libjpegturbo12js.js",
     "./wasmjs": "./dist/libjpegturbo12wasm.js"

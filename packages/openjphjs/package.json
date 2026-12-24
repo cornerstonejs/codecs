@@ -3,6 +3,10 @@
   "version": "2.4.12",
   "description": "JS/WebAssembly build of OpenJPH",
   "main": "dist/openjphjs.js",
+  "browser": {
+    "fs": false,
+    "path": false
+  },
   "publishConfig": {
     "access": "public"
   },
