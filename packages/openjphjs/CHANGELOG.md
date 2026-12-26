@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.4.13](https://github.com/cornerstonejs/codecs/compare/@cornerstonejs/codec-openjph@2.4.12...@cornerstonejs/codec-openjph@2.4.13) (2026-12-26)
+
+
+### Bug Fixes
+
+* let browser bundles leave fs and path out of the codecs ([55ca669](https://github.com/cornerstonejs/codecs/commit/55ca669bbdbd3ccb6b50a46aed107b6f2851beec))
+
+
+
+
 ## [2.4.12](https://github.com/cornerstonejs/codecs/compare/@cornerstonejs/codec-openjph@2.4.11...@cornerstonejs/codec-openjph@2.4.12) (2026-12-16)
 
 

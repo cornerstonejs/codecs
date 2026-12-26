@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.2.2](https://github.com/cornerstonejs/codecs/compare/@cornerstonejs/dicom-codec@1.2.1...@cornerstonejs/dicom-codec@1.2.2) (2026-12-26)
+
+**Note:** Version bump only for package @cornerstonejs/dicom-codec
+
+
+
+
 ## [1.2.1](https://github.com/cornerstonejs/codecs/compare/@cornerstonejs/dicom-codec@1.2.0...@cornerstonejs/dicom-codec@1.2.1) (2026-12-16)
 
 

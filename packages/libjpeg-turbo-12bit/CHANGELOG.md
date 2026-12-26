@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.4.8](https://github.com/cornerstonejs/codecs/compare/@cornerstonejs/codec-libjpeg-turbo-12bit@0.4.7...@cornerstonejs/codec-libjpeg-turbo-12bit@0.4.8) (2026-12-26)
+
+
+### Bug Fixes
+
+* let browser bundles leave fs and path out of the codecs ([55ca669](https://github.com/cornerstonejs/codecs/commit/55ca669bbdbd3ccb6b50a46aed107b6f2851beec))
+
+
+
+
 ## [0.4.7](https://github.com/cornerstonejs/codecs/compare/@cornerstonejs/codec-libjpeg-turbo-12bit@0.4.6...@cornerstonejs/codec-libjpeg-turbo-12bit@0.4.7) (2026-09-10)
 
 **Note:** Version bump only for package @cornerstonejs/codec-libjpeg-turbo-12bit

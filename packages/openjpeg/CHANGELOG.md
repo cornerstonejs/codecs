@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.3.7](https://github.com/cornerstonejs/codecs/compare/@cornerstonejs/codec-openjpeg@1.3.6...@cornerstonejs/codec-openjpeg@1.3.7) (2026-12-26)
+
+
+### Bug Fixes
+
+* let browser bundles leave fs and path out of the codecs ([55ca669](https://github.com/cornerstonejs/codecs/commit/55ca669bbdbd3ccb6b50a46aed107b6f2851beec))
+
+
+
+
 ## [1.3.6](https://github.com/cornerstonejs/codecs/compare/@cornerstonejs/codec-openjpeg@1.3.5...@cornerstonejs/codec-openjpeg@1.3.6) (2026-09-09)
 
 **Note:** Version bump only for package @cornerstonejs/codec-openjpeg
