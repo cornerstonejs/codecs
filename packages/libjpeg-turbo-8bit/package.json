@@ -3,6 +3,10 @@
   "version": "1.2.8",
   "description": "JS/WASM Build of [libjpeg-turbo](https://github.com/libjpeg-turbo)",
   "main": "dist/libjpegturbojs.js",
+  "browser": {
+    "fs": false,
+    "path": false
+  },
   "publishConfig": {
     "access": "public"
   },
